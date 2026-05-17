@@ -1,0 +1,32 @@
+# Ambiente virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco de dados
+*.db
+
+# Dados reais
+data/bruto/*
+data/tratado/*
+exports/
+
+# Excel
+*.xlsx
+
+# CSV
+*.csv
+
+# PDFs
+*.pdf
+
+# Streamlit
+.streamlit/
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
