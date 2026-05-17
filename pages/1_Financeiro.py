@@ -7,7 +7,11 @@ from services.financeiro_service import (
     gerar_ranking,
     gerar_resumo_pagamento
 )
-
+from utils.banco import (
+    criar_tabela,
+    salvar_vendas,
+    carregar_vendas
+)
 from utils.tratamento import (
     carregar_csv,
     tratar_dados
@@ -50,6 +54,7 @@ st.set_page_config(
 # =========================
 
 st.title("📊 Dashboard Financeiro")
+criar_tabela()
 
 st.markdown("---")
 
@@ -86,6 +91,7 @@ if arquivo is not None:
     # =========================
 
     df = tratar_dados(df)
+    salvar_vendas(df)
 
     # =========================
     # FILTROS
