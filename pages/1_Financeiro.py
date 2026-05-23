@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from config import USAR_SQLITE
 from services.financeiro_service import (
     gerar_vendas_diarias,
     gerar_vendas_mensais,
@@ -54,7 +55,8 @@ st.set_page_config(
 # =========================
 
 st.title("📊 Dashboard Financeiro")
-criar_tabela()
+if USAR_SQLITE:
+    criar_tabela()
 
 st.markdown("---")
 
@@ -91,7 +93,8 @@ if arquivo is not None:
     # =========================
 
     df = tratar_dados(df)
-    salvar_vendas(df)
+    if USAR_SQLITE:
+        salvar_vendas(df)
 
     # =========================
     # FILTROS
